@@ -1,122 +1,187 @@
-Smart Spend – Backend Documentation
-Overview
-The backend of Smart Spend is a RESTful API built with Spring Boot that handles authentication, expense management, budget tracking, and AI-powered financial insights.
-It follows clean layered architecture, stateless JWT authentication, and industry-standard error handling.
+💰 SmartSpend – AI Powered Expense & Budget Management System
+A full-stack AI-powered personal finance management system that enables users to track expenses, manage budgets, and receive intelligent financial insights based on spending behavior.
+SmartSpend combines secure authentication, structured expense tracking, budget control, and AI-driven analysis to help users make smarter financial decisions.
 
-Tech Stack
-Java 17
+📌 Project Overview
+
+Many individuals struggle with:
+
+Poor visibility into monthly spending
+Lack of budgeting discipline
+No structured financial tracking
+No personalized financial insights
+Manual expense calculation
+
+SmartSpend solves this by:
+
+Securely managing user-specific financial data
+Tracking expenses by category and time
+Comparing spending against monthly budgets
+Generating smart AI-based savings suggestions
+Providing structured financial summaries
+
+🎯 MVP Scope (Phase 1 → Phase 2)
+
+This version focuses on building a strong backend foundation with intelligent expense tracking and budgeting.
+
+✅ Included in MVP
+
+JWT-based authentication
+User-specific expense tracking
+Budget management per month/category
+Expense filtering (date range, category, amount)
+Monthly spending summary API
+Expense-to-budget comparison
+AI-based financial assistant (ChatGPT-style query system)
+Clean layered backend architecture
+
+🚫 Out of Scope (For Now)
+
+Multi-currency support
+Real-time bank integration
+Email alerts
+Advanced analytics dashboards
+Mobile application
+
+🧠 Core Features
+1️⃣ Authentication & Authorization
+
+Secure login & registration using JWT
+Token-based protected APIs
+User-specific expense isolation
+Custom API response handling
+Global exception management
+
+2️⃣ Expense Management
+
+Users can:
+
+Add new expenses
+Update existing expenses
+Delete expenses
+Filter expenses by:
+Category
+Date range
+Amount range
+View monthly expense breakdown
+Each expense is securely linked to the logged-in user via user_id.
+
+3️⃣ Budget Management
+
+Set monthly overall or category-based budgets
+Compare spending against budget
+Track remaining amount
+Identify overspending areas
+Budget and expense data are connected through the createdAt timestamp for dynamic monthly calculations.
+
+4️⃣ AI Financial Assistant 🤖
+
+SmartSpend includes a ChatGPT-style assistant capable of answering:
+
+“How much did I spend this month?”
+“Which category costs me the most?”
+“Can I save more on food?”
+“Compare this month vs last month.”
+
+The assistant analyzes stored expense data and provides intelligent cost-cutting suggestions.
+
+5️⃣ Monthly Financial Summary API
+
+Provides:
+
+Total monthly spending
+Category-wise breakdown
+Budget vs actual comparison
+Savings estimation
+
+🏗 System Design Approach
+
+This project is being built using industry-standard backend engineering practices:
+
+Architecture Style:
+
+Layered Architecture
+DTO Pattern
+RESTful API Design
+Stateless JWT Authentication
+Transactional service layer
+
+Backend Modules:
+
+Authentication Module
+Expense Module
+Budget Module
+AI Integration Module
+
+🛠 Tech Stack
+Backend:
+
+Java
 Spring Boot
 Spring Security
-JWT (Stateless Authentication)
-Spring Data JPA / Hibernate
-MySQL
-Maven
+JWT Authentication
+JPA / Hibernate
 
-Architecture & Design Principles
-Layered Architecture
-Controller → Service → Repository → Database
+Frontend:
 
-Responsibilities
+Next.js (App Router)
+Tailwind CSS
+Database:
+MySQL (ai_expense_db)
 
-Controller: Request validation & response mapping
-Service: Business logic
-Repository: Database access
-Security: Authentication & authorization
-Exception: Global error handling
+AI Integration:
 
-This separation ensures:
-Testability
-Maintainability
-Clear ownership of logic
+OpenAI GPT API (for intelligent insights)
 
-Project Structure
-src/main/java/com/smartspend
+📂 Project Structure
+smartspend/
 │
-├── controller        # REST endpoints
-├── service           # Business logic
-├── repository        # JPA repositories
-├── model             # Entities
-├── dto               # Request/Response DTOs
-├── security          # JWT, filters, config
-├── exception         # Global exception handling
-└── config            # App-level configurations
+├── backend/
+│   ├── auth/
+│   ├── expense/
+│   ├── budget/
+│   ├── ai/
+│
+├── frontend/
+│   ├── app/
+│   ├── dashboard/
+│
+├── docs/
+│
+└── README.md
+🔐 Non-Functional Goals
 
+Secure and scalable API design
+Clean, maintainable codebase
+Proper exception handling
+Industry-standard authentication
+Extensible AI integration
 
-This layout is exactly what Spring teams expect.
-Authentication & Security
-Authentication Strategy
-Stateless authentication using JWT
-No server-side session storage
-Each request is authenticated using the JWT token
+Resume-ready project structure
 
-Auth Flow
-User registers or logs in
-Backend validates credentials
-JWT token is generated and returned
-Client sends token in Authorization header
-JWT filter validates token for every request
-Authorization: Bearer <JWT_TOKEN>
+🚀 Project Status
 
-Why JWT?
-Scales horizontally
-No session replication needed
-Industry standard for REST APIs
-Authorization
+Current Phase:
+✔ Authentication Completed
+✔ Expense Module Completed
+✔ Budget Module In Progress
+⏳ AI Assistant Integration Ongoing
 
-All expense and budget data is user-scoped
-Each entity is linked using user_id
-Users can only access their own data
+📈 Resume Value
 
-This prevents:
-Horizontal privilege escalation
-Data leakage between users
+This project demonstrates:
 
-Exception Handling
-Global Exception Handling
-All exceptions are handled using a centralized exception handler.
+Full-stack system design
+JWT-based authentication architecture
+User-specific relational database modeling
+Budget computation logic
+AI integration in backend systems
+Clean enterprise coding practices
+REST API development
+State and data isolation
 
+👨‍💻 Author
 
-Why this matters:
-Predictable API behavior
-Frontend-friendly errors
-Easy debugging
-Expense Management Design
-
-Expense Entity
-Linked to authenticated user
-Uses createdAt timestamp
-No redundant monthly tables
-
-Monthly Calculations
-Monthly summaries are computed dynamically using:
-createdAt filtering
-
-Database aggregation queries
-This avoids:
-Data duplication
-Consistency issues
-Budget Management Design
-Monthly budgets (overall or category-wise)
-
-Comparison between:
-Budgeted amount
-Actual expenses
-Overspending detection logic in service layer
-This keeps business rules out of controllers.
-
-AI Integration (Planned / In Progress)
-The backend exposes endpoints that:
-Aggregate user expense data
-Send structured prompts to AI service
-Return AI-generated financial insights
-AI logic is kept decoupled from core expense logic.
-
-Configuration & Environment
-Sensitive values are managed using:
-application.properties
-Environment variables
-
-API Documentation
-APIs follow REST conventions
-Clear HTTP status codes
-DTO-based request/response
+Mahesh
+Backend Developer | Java & Spring Boot Enthusiast
+Building AI-powered financial systems with scalable architecture.
